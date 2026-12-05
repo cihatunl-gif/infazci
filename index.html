@@ -824,6 +824,29 @@
         body.rol-vatandas #vatandasHesaplaKutu { display: block; }
         body.rol-vatandas.vatandas-sonuc-gizli #printSheet { display: none !important; }
         body.rol-vatandas.vatandas-sonuc-gizli #vatandasSonucBekle { display: block; }
+        /* 2026-12-05 (kullanıcı): Vatandaş — telefonda öğeler üst üste binmesin */
+        @media (max-width: 640px) {
+            body.rol-vatandas header { position: static !important; }
+            body.rol-vatandas header > div { height: auto !important; flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+            body.rol-vatandas header h1 + p { display: none; }
+            body.rol-vatandas header > div > div:last-child { flex-wrap: wrap; gap: 6px; margin-left: 0 !important; }
+            body.rol-vatandas header > div > div:last-child > * { margin-left: 0 !important; }
+            body.rol-vatandas div[style*="position: sticky"] { position: static !important; }
+            body.rol-vatandas #ilamGovde { overflow-x: visible; }
+            body.rol-vatandas #ilamGovde thead { display: none; }
+            body.rol-vatandas #ilamGovde table, body.rol-vatandas #ilamGovde tbody,
+            body.rol-vatandas #penaltyTableBody > tr, body.rol-vatandas #penaltyTableBody > tr > td { display: block; width: 100% !important; }
+            body.rol-vatandas #penaltyTableBody > tr { border-bottom: 2px solid #e2e8f0; padding: 6px 0; }
+            body.rol-vatandas #penaltyTableBody > tr > td { padding: 4px 2px !important; text-align: left !important; }
+            body.rol-vatandas #penaltyTableBody > tr > td:last-child { text-align: right !important; }
+            body.rol-vatandas #mahsupGovde { overflow-x: auto; }
+            body.rol-vatandas #printSheet { padding: 12px !important; overflow-x: auto; }
+            body.rol-vatandas #printSheet { padding: 8px !important; }
+            body.rol-vatandas #printSheet table { width: 100% !important; table-layout: auto; }
+            body.rol-vatandas #printSheet th, body.rol-vatandas #printSheet td { font-size: 9.5px !important; padding: 2px 3px !important; word-break: break-word; }
+            body.rol-vatandas #printSheet td#repStt, body.rol-vatandas #printSheet td#repBtt,
+            body.rol-vatandas #printSheet #repStt, body.rol-vatandas #printSheet #repBtt { font-size: 11px !important; }
+        }
         /* CEZAEVİ (2026-11-30): raporda açık, erken açık ve denetim satırları her zaman görünür */
         body.rol-cezaevi tr.hidden:has(#repAcikAyrilma),
         body.rol-cezaevi tr.hidden:has(#repErkenAcikAyrilma),
