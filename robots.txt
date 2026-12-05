@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cihatunl-gif.github.io/infazci/sitemap.xml
