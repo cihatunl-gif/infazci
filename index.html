@@ -823,6 +823,11 @@
         body.rol-vatandas #vatandasHesaplaKutu { display: block; }
         body.rol-vatandas.vatandas-sonuc-gizli #printSheet { display: none !important; }
         body.rol-vatandas.vatandas-sonuc-gizli #vatandasSonucBekle { display: block; }
+        /* 2026-12-05 (kullanıcı): Vatandaş — raporun üstündeki "MÜDDETNAME" başlığı yok */
+        body.rol-vatandas #printSheet h2:has(+ #repResmiDegil) { display: none !important; }
+        /* 2026-12-05 (kullanıcı): Vatandaş — kapatılan ilam satırı özeti sola yerleşik (boş ilam no sütunu yok) */
+        body.rol-vatandas .ilam-ozet-ic { grid-template-columns: 6.5rem 6.5rem 6rem minmax(0,1fr) !important; justify-items: start; }
+        body.rol-vatandas .ilam-ozet-ic > :first-child { display: none !important; }
         /* 2026-12-05 (kullanıcı): Vatandaş — mahsup yalnız gün olarak da girilebilir */
         body.rol-vatandas #mahsupTableBody .mahsup-gun-elle { display: inline-block !important; }
         body.rol-vatandas #mahsupTableBody .mahsup-row-total { display: none !important; }
@@ -852,6 +857,10 @@
             body.rol-vatandas #penaltyTableBody > tr { border-bottom: 2px solid #e2e8f0; padding: 6px 0; }
             body.rol-vatandas #penaltyTableBody > tr > td { padding: 4px 2px !important; text-align: left !important; }
             body.rol-vatandas #penaltyTableBody > tr > td:last-child { text-align: right !important; }
+            body.rol-vatandas .ilam-ozet-ic { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; row-gap: 2px; }
+            body.rol-vatandas #penaltyTableBody > tr.ilam-kapali { display: flex !important; align-items: center; gap: 6px; }
+            body.rol-vatandas #penaltyTableBody > tr.ilam-kapali > td:first-child { flex: 1 1 auto; min-width: 0; }
+            body.rol-vatandas #penaltyTableBody > tr.ilam-kapali > td:last-child { flex: 0 0 auto; width: auto !important; }
             body.rol-vatandas #mahsupGovde { overflow-x: visible; }
             body.rol-vatandas #mahsupGovde thead { display: none; }
             body.rol-vatandas #mahsupGovde table, body.rol-vatandas #mahsupTableBody { display: block; width: 100%; }
