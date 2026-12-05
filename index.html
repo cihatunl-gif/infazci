@@ -852,6 +852,13 @@
         body.rol-vatandas.hizli-mod #penaltyTableBody label:has(> .penalty-orgutlu),
         body.rol-vatandas.hizli-mod button[onclick*="addPenaltyRow()"],
         body.rol-vatandas.hizli-mod button[onclick*="addMahsupRow"] { display: none !important; }
+        /* 2026-12-05 (kullanıcı): Vatandaş raporunda ceza tablosunun "İlam No" ve mahsup tablosunun "İlamat No" sütunu yok */
+        body.rol-vatandas table:has(> #repCezaRows) th:nth-child(1),
+        body.rol-vatandas #repCezaRows td:nth-child(1),
+        body.rol-vatandas #ilamOzet th:nth-child(1), body.rol-vatandas #ilamOzet td:nth-child(1),
+        body.rol-vatandas table:has(> #repMahsupRows) thead tr:nth-child(2) th:nth-child(5),
+        body.rol-vatandas #repMahsupRows td:nth-child(5),
+        body.rol-vatandas #mahsupOzet th:nth-child(5), body.rol-vatandas #mahsupOzet td:nth-child(5) { display: none !important; }
         /* 2026-12-05 (kullanıcı): Vatandaş — raporun üstündeki "MÜDDETNAME" başlığı yok */
         body.rol-vatandas #printSheet h2:has(+ #repResmiDegil) { display: none !important; }
         /* 2026-12-05 (kullanıcı): Vatandaş — kapatılan ilam satırı özeti sola yerleşik (boş ilam no sütunu yok) */
