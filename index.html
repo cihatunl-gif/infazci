@@ -1089,6 +1089,7 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
         #vatandasKullanim summary { cursor: pointer; padding: 11px 14px; font-weight: 800; font-size: 14px; color: #0f172a; list-style: none; display: flex; align-items: center; gap: 8px; }
         #vatandasKullanim summary::-webkit-details-marker { display: none; }
         #vatandasKullanim summary i { color: #f59e0b; }
+        #vatandasKullanim .vk-oneri { font-size: 11px; font-weight: 700; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 8px; }
         #vatandasKullanim summary::after { content: '\25BC'; margin-left: auto; font-size: 11px; color: #94a3b8; transition: transform .2s; }
         #vatandasKullanim details[open] summary::after { transform: rotate(180deg); }
         #vatandasKullanim details[open] summary { border-bottom: 1px solid #e2e8f0; background: #fffbeb; }
@@ -1112,7 +1113,7 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
                 + '<li>+3 yıl (31.07.2023) ve 04.06.2025 değişiklikleri suç tarihine göre otomatik uygulanır</li>'
                 + '<li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li>'
                 + '</ul></div>';
-            const KULLANIM = '<details id="vatandasNasilDetay"><summary><i class="fa-solid fa-circle-question"></i> Nasıl hesaplamalıyım?</summary><div class="vk-ic">'
+            const KULLANIM = '<details id="vatandasNasilDetay"><summary><i class="fa-solid fa-circle-question"></i> Nasıl hesaplamalıyım? <span class="vk-oneri">Hesaplamadan önce okumanız önerilir</span></summary><div class="vk-ic">'
 + '<p><b>Tek ceza:</b> "Tek Ceza"yı seçin → cezaevine giriş ve doğum tarihini yazın → ceza süresini, suç maddesini ve suç tarihini girin → gözaltı/tutukluluk varsa mahsuba ekleyin → <b>HESAPLA</b>.</p>'
 + '<p><b>Birden fazla ceza (içtimalı):</b> "Birden Fazla Ceza"yı seçin → her ilamı "Ceza Ekle" ile ayrı satıra kendi suç tarihi ve maddesiyle girin → tekerrür varsa işaretleyin → <b>HESAPLA</b>. Toplama ve tavanları program kendisi uygular.</p>'
 + '<div class="vk-alt">Kutular ne anlama geliyor?</div><ul>'
@@ -1121,7 +1122,7 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
 + '<li><b>Cinsiyet:</b> Kadın hükümlünün 0-6 yaş grubunda çocuğu varsa işaretleyin; denetimli serbestlik tarihi buna göre hesaplanır.</li>'
 + '<li><b>Hükümlü Nerede:</b> Şu anda kapalı cezaevinde mi, açık cezaevinde mi, denetimli serbestlikte mi yoksa dışarıda mı olduğunuzu seçin.</li>'
 + '<li><b>Ceza Süresi:</b> Kesinleşen ilamın hüküm kısmında yazan hapis cezasını yıl / ay / gün olarak girin. Adli para cezası hapse çevrildiyse türü <b>Adli Para Cezası</b> seçip gün sayısını yazın.</li>'
-+ '<li><b>Suç Maddesi:</b> İlamda yazan madde numarasını yazın (örneğin 141/1, 142/1-b) ve listeden seçin; infaz oranı kendiliğinden gelir. Suçun ismini yazarak da aratabilirsiniz (örneğin hırsızlık).</li>'
++ '<li><b>Suç Maddesi:</b> İlamda yazan madde numarasını yazın (örneğin 141/1, 142/1-b) ve listeden seçin; infaz oranı kendiliğinden gelir. Suçun ismini yazarak da aratabilirsiniz (örneğin hırsızlık). Aradıktan sonra listeden suçun ilgili maddesini seçmelisiniz; çünkü bazı maddelerde açık cezaevine ayrılma hakkı farklı hesaplanır (örneğin basit hırsızlıkta (TCK 141) açık hakkı koşulluya 7 yıl kala, nitelikli hırsızlıkta (TCK 142) 5 yıl kala).</li>'
 + '<li><b>Suç Tarihi:</b> İlamda yazan suç tarihini girin. +3 yıl, 04.06.2025 değişiklikleri ve çocuk yaş kuralları bu tarihe göre uygulanır.</li>'
 + '<li><b>Mükerrir mi?:</b> 1. kez tekerrür: kesinleşen hapis cezasının hüküm kısmında TCK 58. maddenin (tekerrür) uygulanmasına karar verildiyse seçilir. 2. kez tekerrür: daha önce mükerrir olarak cezası infaz edilen kişi hakkında yeniden 58. madde uygulandıysa seçilir. Hüküm kısmında 58. madde yazmıyorsa <b>Tekerrür Yok</b> kalır.</li>'
 + '<li><b>Tekerrüre esas ilamın hapis süresi:</b> 1. kez tekerrürde, sizi mükerrir yapan önceki ilamdaki hapis cezasının süresini yazın. Çünkü bu süre, cezanın 2/3 mü yoksa 1/2 + mükerrir gün mü hesaplanacağını etkiler. Daha doğru hesaplama için doldurmanızı öneririz.</li>'
