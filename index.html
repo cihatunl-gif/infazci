@@ -1085,8 +1085,19 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
         #vatandasTanitim li { font-size: 13px; line-height: 1.45; padding-left: 22px; position: relative; color: #334155; }
         #vatandasTanitim li::before { content: '\2714'; position: absolute; left: 2px; top: 0; color: #16a34a; font-weight: 800; }
         body.rol-vatandas #vatandasKullanim { display: block; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.55; color: #334155; }
+        body.rol-vatandas #vatandasKullanim { padding: 0; overflow: hidden; }
+        #vatandasKullanim summary { cursor: pointer; padding: 11px 14px; font-weight: 800; font-size: 14px; color: #0f172a; list-style: none; display: flex; align-items: center; gap: 8px; }
+        #vatandasKullanim summary::-webkit-details-marker { display: none; }
+        #vatandasKullanim summary i { color: #f59e0b; }
+        #vatandasKullanim summary::after { content: '\25BC'; margin-left: auto; font-size: 11px; color: #94a3b8; transition: transform .2s; }
+        #vatandasKullanim details[open] summary::after { transform: rotate(180deg); }
+        #vatandasKullanim details[open] summary { border-bottom: 1px solid #e2e8f0; background: #fffbeb; }
+        #vatandasKullanim .vk-ic { padding: 10px 14px 12px; }
         #vatandasKullanim p { margin: 0; }
         #vatandasKullanim p + p { margin-top: 6px; }
+        #vatandasKullanim .vk-alt { font-weight: 800; color: #0f172a; margin: 10px 0 4px; }
+        #vatandasKullanim ul { margin: 0; padding-left: 18px; list-style: disc; }
+        #vatandasKullanim li + li { margin-top: 4px; }
         @media (max-width: 640px) {
             #vatandasTanitim ul { grid-template-columns: 1fr; }
             body.rol-vatandas #vatandasTanitim { padding: 0 10px; margin-top: 10px; }
@@ -1104,8 +1115,22 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
                 + '<li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li>'
                 + '<li>Ücretsiz, üyelik yok. Bilgileriniz hiçbir yere gönderilmez, hesap kendi cihazınızda yapılır.</li>'
                 + '</ul></div>';
-            const KULLANIM = '<p><b>Tek ceza:</b> "Tek Ceza"yı seçin → cezaevine giriş ve doğum tarihini yazın → ceza süresini, suç maddesini ve suç tarihini girin → gözaltı/tutukluluk varsa mahsuba ekleyin → <b>HESAPLA</b>.</p>'
-                + '<p><b>Birden fazla ceza (içtimalı):</b> "Birden Fazla Ceza"yı seçin → her ilamı "Ceza Ekle" ile ayrı satıra kendi suç tarihi ve maddesiyle girin → tekerrür varsa işaretleyin → <b>HESAPLA</b>. Toplama ve tavanları program kendisi uygular.</p>';
+            const KULLANIM = '<details id="vatandasNasilDetay"><summary><i class="fa-solid fa-circle-question"></i> Nasıl hesaplamalıyım?</summary><div class="vk-ic">'
++ '<p><b>Tek ceza:</b> "Tek Ceza"yı seçin → cezaevine giriş ve doğum tarihini yazın → ceza süresini, suç maddesini ve suç tarihini girin → gözaltı/tutukluluk varsa mahsuba ekleyin → <b>HESAPLA</b>.</p>'
++ '<p><b>Birden fazla ceza (içtimalı):</b> "Birden Fazla Ceza"yı seçin → her ilamı "Ceza Ekle" ile ayrı satıra kendi suç tarihi ve maddesiyle girin → tekerrür varsa işaretleyin → <b>HESAPLA</b>. Toplama ve tavanları program kendisi uygular.</p>'
++ '<div class="vk-alt">Kutular ne anlama geliyor?</div><ul>'
++ '<li><b>Cezaevine Giriş Tarihi:</b> Bu cezanın infazı için cezaevine girdiğiniz tarihi yazın. Henüz girmediyseniz gireceğiniz tahmini tarihi yazabilirsiniz.</li>'
++ '<li><b>Doğum Tarihi:</b> Suç tarihinde 18 yaşından küçükseniz çocuklara özel indirim ve kurallar otomatik uygulanır; bunun için doğum tarihinizi yazın.</li>'
++ '<li><b>Cinsiyet:</b> Kadın hükümlünün 0-6 yaş grubunda çocuğu varsa işaretleyin; denetimli serbestlik tarihi buna göre hesaplanır.</li>'
++ '<li><b>Hükümlü Nerede:</b> Şu anda kapalı cezaevinde mi, açık cezaevinde mi, denetimli serbestlikte mi yoksa dışarıda mı olduğunuzu seçin.</li>'
++ '<li><b>Ceza Süresi:</b> Kesinleşen ilamın hüküm kısmında yazan hapis cezasını yıl / ay / gün olarak girin. Adli para cezası hapse çevrildiyse türü <b>Adli Para Cezası</b> seçip gün sayısını yazın.</li>'
++ '<li><b>Suç Maddesi:</b> İlamda yazan madde numarasını yazın (örneğin 141/1, 142/1-b) ve listeden seçin; infaz oranı kendiliğinden gelir.</li>'
++ '<li><b>Suç Tarihi:</b> İlamda yazan suç tarihini girin. +3 yıl, 04.06.2025 değişiklikleri ve çocuk yaş kuralları bu tarihe göre uygulanır.</li>'
++ '<li><b>Mükerrir mi?:</b> 1. kez tekerrür: kesinleşen hapis cezasının hüküm kısmında TCK 58. maddenin (tekerrür) uygulanmasına karar verildiyse seçilir. 2. kez tekerrür: daha önce mükerrir olarak cezası infaz edilen kişi hakkında yeniden 58. madde uygulandıysa seçilir. Hüküm kısmında 58. madde yazmıyorsa <b>Tekerrür Yok</b> kalır.</li>'
++ '<li><b>Tekerrüre esas ilamın hapis süresi:</b> 1. kez tekerrürde, sizi mükerrir yapan önceki ilamdaki hapis cezasının süresini yazın.</li>'
++ '<li><b>Örgütlü Suç:</b> İlamda suçun örgüt faaliyeti çerçevesinde işlendiği yazıyorsa işaretleyin.</li>'
++ '<li><b>Mahsup:</b> Bu suçtan dolayı daha önce gözaltında veya tutuklu kaldıysanız o tarihleri girin; türünü (Gözaltı, Tutukluluk vb.) seçin. Tarihleri bilmiyorsanız yalnız <b>Gün</b> kutusuna gün sayısını yazabilirsiniz.</li>'
++ '</ul></div></details>';
             document.addEventListener('DOMContentLoaded', function () {
                 const hd = document.querySelector('header');
                 if (hd && !document.getElementById('vatandasTanitim')) {
