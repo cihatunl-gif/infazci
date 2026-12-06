@@ -1094,6 +1094,9 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
         #vatandasKullanim details[open] summary::after { transform: rotate(180deg); }
         #vatandasKullanim details[open] summary { border-bottom: 1px solid #e2e8f0; background: #fffbeb; }
         #vatandasKullanim .vk-ic { padding: 10px 14px 12px; }
+        body.rol-vatandas #vatandasModSecici { display: none !important; }
+        body.rol-vatandas button[onclick*="addPenaltyRow()"] { display: flex !important; background: #16a34a !important; color: #fff !important; border-color: #15803d !important; font-weight: 800; padding: 6px 12px; }
+        body.rol-vatandas button[onclick*="addPenaltyRow()"]:hover { background: #15803d !important; }
         #vatandasKullanim p { margin: 0; }
         #vatandasKullanim p + p { margin-top: 6px; }
         #vatandasKullanim .vk-alt { font-weight: 800; color: #0f172a; margin: 10px 0 4px; }
@@ -1114,8 +1117,7 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
                 + '<li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li>'
                 + '</ul></div>';
             const KULLANIM = '<details id="vatandasNasilDetay"><summary><i class="fa-solid fa-circle-question"></i> Nasıl hesaplamalıyım? <span class="vk-oneri">Hesaplamadan önce okumanız önerilir</span></summary><div class="vk-ic">'
-+ '<p><b>Tek ceza:</b> "Tek Ceza"yı seçin → cezaevine giriş ve doğum tarihini yazın → ceza süresini, suç maddesini ve suç tarihini girin → gözaltı/tutukluluk varsa mahsuba ekleyin → <b>HESAPLA</b>.</p>'
-+ '<p><b>Birden fazla ceza (içtimalı):</b> "Birden Fazla Ceza"yı seçin → her ilamı "Ceza Ekle" ile ayrı satıra kendi suç tarihi ve maddesiyle girin → tekerrür varsa işaretleyin → <b>HESAPLA</b>. Toplama ve tavanları program kendisi uygular.</p>'
++ '<p>Cezaevine giriş ve doğum tarihini yazın → ceza süresini, suç maddesini ve suç tarihini girin → birden fazla cezanız varsa yeşil <b>Ceza Ekle</b> düğmesiyle <b>dilediğiniz kadar ceza ekleyebilirsiniz</b>; her ilamı ayrı satıra kendi suç tarihi ve maddesiyle girin, tekerrür varsa işaretleyin → gözaltı/tutukluluk varsa mahsuba ekleyin → <b>HESAPLA</b>. Toplama (içtima) ve tavanları program kendisi uygular.</p>'
 + '<div class="vk-alt">Kutular ne anlama geliyor?</div><ul>'
 + '<li><b>Cezaevine Giriş Tarihi:</b> Bu cezanın infazı için cezaevine girdiğiniz tarihi yazın. Henüz girmediyseniz gireceğiniz tahmini tarihi yazabilirsiniz.</li>'
 + '<li><b>Doğum Tarihi:</b> Suç tarihinde 18 yaşından küçükseniz çocuklara özel indirim ve kurallar otomatik uygulanır; bunun için doğum tarihinizi yazın.</li>'
@@ -1129,6 +1131,14 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
 + '<li><b>Örgütlü Suç:</b> İlamda suçun örgüt faaliyeti çerçevesinde işlendiği yazıyorsa işaretleyin.</li>'
 + '<li><b>Mahsup:</b> Bu suçtan dolayı daha önce gözaltında veya tutuklu kaldıysanız o tarihleri girin; türünü (Gözaltı, Tutukluluk vb.) seçin. Tarihleri bilmiyorsanız yalnız <b>Gün</b> kutusuna gün sayısını yazabilirsiniz. Denetimli serbestlikte bulunup ihlal ettiyseniz türü <b>Denetimli Serbestlik (İhlal)</b> seçerek girin; böylece yeniden denetimli serbestlik hakkınız olup olmadığını öğrenebilirsiniz.</li>'
 + '</ul></div></details>';
+            function tekEkran() {
+                if (document.body.classList.contains('rol-vatandas')) document.body.classList.remove('hizli-mod');
+            }
+            const eskiMod = window.vatandasModSec;
+            if (typeof eskiMod === 'function') {
+                window.vatandasModSec = function () { const r = eskiMod.call(this, 'hizli'); tekEkran(); return r; };
+            }
+            document.addEventListener('DOMContentLoaded', function () { setTimeout(tekEkran, 0); });
             document.addEventListener('DOMContentLoaded', function () {
                 const hd = document.querySelector('header');
                 if (hd && !document.getElementById('vatandasTanitim')) {
