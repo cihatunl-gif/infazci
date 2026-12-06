@@ -162,7 +162,7 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
             </div>
         </div>
     </header>
-    <div id="vatandasTanitim" class="no-print"><div class="vt-kutu"><div class="vt-baslik">Sadece "ne zaman çıkarım" değil, her şeyi hesaplar:</div><ul><li>Koşullu salıverilme ve hakederek tahliye tarihi</li><li>Açık cezaevine ayrılma, <b>erken açık (60 puan)</b> ve denetimli serbestlik tarihi</li><li>Mahsupta kapalı ve açık cezaevinde geçen süreler ayrı ayrı hesaplanır</li><li>Suç çocuk yaşta işlendiyse indirim doğum tarihinden otomatik uygulanır</li><li>+3 yıl (31.07.2023) ve 04.06.2025 değişiklikleri suç tarihine göre otomatik uygulanır</li><li>Birden fazla cezada içtima, tekerrür ve 28/32 yıl tavanları</li><li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li><li>Ücretsiz, üyelik yok. Bilgileriniz hiçbir yere gönderilmez, hesap kendi cihazınızda yapılır.</li></ul></div></div>
+    <div id="vatandasTanitim" class="no-print"><div class="vt-kutu"><div class="vt-baslik">Sadece "ne zaman çıkarım" değil, her şeyi hesaplar:</div><ul><li>Koşullu salıverilme ve hakederek tahliye tarihi</li><li>Açık cezaevine ayrılma, <b>erken açık (60 puan)</b> ve denetimli serbestlik tarihi</li><li>Mahsupta kapalı ve açık cezaevinde geçen süreler ayrı ayrı hesaplanır (gir-çık hesabında önemlidir)</li><li>+3 yıl (31.07.2023) ve 04.06.2025 değişiklikleri suç tarihine göre otomatik uygulanır</li><li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li></ul></div></div>
 
     <!-- Main Grid Layout -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 grid grid-cols-1 lg:grid-cols-12 gap-3">
@@ -1108,12 +1108,9 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
             const TANITIM = '<div class="vt-kutu"><div class="vt-baslik">Sadece "ne zaman çıkarım" değil, her şeyi hesaplar:</div><ul>'
                 + '<li>Koşullu salıverilme ve hakederek tahliye tarihi</li>'
                 + '<li>Açık cezaevine ayrılma, <b>erken açık (60 puan)</b> ve denetimli serbestlik tarihi</li>'
-                + '<li>Mahsupta kapalı ve açık cezaevinde geçen süreler ayrı ayrı hesaplanır</li>'
-                + '<li>Suç çocuk yaşta işlendiyse indirim doğum tarihinden otomatik uygulanır</li>'
+                + '<li>Mahsupta kapalı ve açık cezaevinde geçen süreler ayrı ayrı hesaplanır (gir-çık hesabında önemlidir)</li>'
                 + '<li>+3 yıl (31.07.2023) ve 04.06.2025 değişiklikleri suç tarihine göre otomatik uygulanır</li>'
-                + '<li>Birden fazla cezada içtima, tekerrür ve 28/32 yıl tavanları</li>'
                 + '<li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li>'
-                + '<li>Ücretsiz, üyelik yok. Bilgileriniz hiçbir yere gönderilmez, hesap kendi cihazınızda yapılır.</li>'
                 + '</ul></div>';
             const KULLANIM = '<details id="vatandasNasilDetay"><summary><i class="fa-solid fa-circle-question"></i> Nasıl hesaplamalıyım?</summary><div class="vk-ic">'
 + '<p><b>Tek ceza:</b> "Tek Ceza"yı seçin → cezaevine giriş ve doğum tarihini yazın → ceza süresini, suç maddesini ve suç tarihini girin → gözaltı/tutukluluk varsa mahsuba ekleyin → <b>HESAPLA</b>.</p>'
@@ -1124,12 +1121,12 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
 + '<li><b>Cinsiyet:</b> Kadın hükümlünün 0-6 yaş grubunda çocuğu varsa işaretleyin; denetimli serbestlik tarihi buna göre hesaplanır.</li>'
 + '<li><b>Hükümlü Nerede:</b> Şu anda kapalı cezaevinde mi, açık cezaevinde mi, denetimli serbestlikte mi yoksa dışarıda mı olduğunuzu seçin.</li>'
 + '<li><b>Ceza Süresi:</b> Kesinleşen ilamın hüküm kısmında yazan hapis cezasını yıl / ay / gün olarak girin. Adli para cezası hapse çevrildiyse türü <b>Adli Para Cezası</b> seçip gün sayısını yazın.</li>'
-+ '<li><b>Suç Maddesi:</b> İlamda yazan madde numarasını yazın (örneğin 141/1, 142/1-b) ve listeden seçin; infaz oranı kendiliğinden gelir.</li>'
++ '<li><b>Suç Maddesi:</b> İlamda yazan madde numarasını yazın (örneğin 141/1, 142/1-b) ve listeden seçin; infaz oranı kendiliğinden gelir. Suçun ismini yazarak da aratabilirsiniz (örneğin hırsızlık).</li>'
 + '<li><b>Suç Tarihi:</b> İlamda yazan suç tarihini girin. +3 yıl, 04.06.2025 değişiklikleri ve çocuk yaş kuralları bu tarihe göre uygulanır.</li>'
 + '<li><b>Mükerrir mi?:</b> 1. kez tekerrür: kesinleşen hapis cezasının hüküm kısmında TCK 58. maddenin (tekerrür) uygulanmasına karar verildiyse seçilir. 2. kez tekerrür: daha önce mükerrir olarak cezası infaz edilen kişi hakkında yeniden 58. madde uygulandıysa seçilir. Hüküm kısmında 58. madde yazmıyorsa <b>Tekerrür Yok</b> kalır.</li>'
-+ '<li><b>Tekerrüre esas ilamın hapis süresi:</b> 1. kez tekerrürde, sizi mükerrir yapan önceki ilamdaki hapis cezasının süresini yazın.</li>'
++ '<li><b>Tekerrüre esas ilamın hapis süresi:</b> 1. kez tekerrürde, sizi mükerrir yapan önceki ilamdaki hapis cezasının süresini yazın. Çünkü bu süre, cezanın 2/3 mü yoksa 1/2 + mükerrir gün mü hesaplanacağını etkiler. Daha doğru hesaplama için doldurmanızı öneririz.</li>'
 + '<li><b>Örgütlü Suç:</b> İlamda suçun örgüt faaliyeti çerçevesinde işlendiği yazıyorsa işaretleyin.</li>'
-+ '<li><b>Mahsup:</b> Bu suçtan dolayı daha önce gözaltında veya tutuklu kaldıysanız o tarihleri girin; türünü (Gözaltı, Tutukluluk vb.) seçin. Tarihleri bilmiyorsanız yalnız <b>Gün</b> kutusuna gün sayısını yazabilirsiniz.</li>'
++ '<li><b>Mahsup:</b> Bu suçtan dolayı daha önce gözaltında veya tutuklu kaldıysanız o tarihleri girin; türünü (Gözaltı, Tutukluluk vb.) seçin. Tarihleri bilmiyorsanız yalnız <b>Gün</b> kutusuna gün sayısını yazabilirsiniz. Denetimli serbestlikte bulunup ihlal ettiyseniz türü <b>Denetimli Serbestlik (İhlal)</b> seçerek girin; böylece yeniden denetimli serbestlik hakkınız olup olmadığını öğrenebilirsiniz.</li>'
 + '</ul></div></details>';
             document.addEventListener('DOMContentLoaded', function () {
                 const hd = document.querySelector('header');
